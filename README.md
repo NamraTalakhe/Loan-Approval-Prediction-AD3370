@@ -1,3 +1,7 @@
+## Faculty GitHub Profile
+
+[https://github.com/complexiota](https://github.com/complexiota)
+
 # Loan Approval Prediction using Logistic Regression
 
 ## 1. Overview
