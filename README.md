@@ -1,140 +1,256 @@
-## Faculty GitHub Profile
+# Loan Approval Prediction System
 
-[https://github.com/complexiota](https://github.com/complexiota)
+## Project Overview
 
-# Loan Approval Prediction using Logistic Regression
+The **Loan Approval Prediction System** is a Python-based project that predicts whether a loan application is likely to be Approved or Rejected based on applicant information.
 
-## 1. Overview
+The system considers various factors such as applicant income, co-applicant income, education, credit history, loan amount and property area to generate a prediction.
 
-This project implements a **Loan Approval Prediction System** using **Multiple Logistic Regression**.
+This project demonstrates data preparation, model development, performance evaluation, model saving and integration with a Flask web application.
 
-The system predicts whether a loan application is likely to be:
+This project is developed for academic purposes. Its predictions are estimates and do not represent actual bank decisions.
 
-- **Approved (1)**
-- **Rejected (0)**
+## Problem Statement
 
-The prediction is based on applicant information such as income, education, credit history, loan amount, and property area.
+Banks consider several factors before approving a loan application. These factors include applicant income, credit history, education, loan amount and other personal details.
 
-The project includes data preprocessing, model training, evaluation, probability prediction, and a Flask-based web application.
+The objective of this project is to develop a prediction system that analyzes applicant information and estimates the possibility of loan approval.
 
-## 2. Dataset
+**Project Details:**
+- Project Type: Binary Classification
+- Prediction Model: Logistic Regression
+- Target Variable: `Loan_Status`
+- Output: Approved (Y) or Rejected (N)
 
-The project uses the public Loan Prediction Dataset from Kaggle.
-**Dataset Source:**
-https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset
+## Project Objectives
 
-- Total records: 614
-- Target column: `Loan_Status`
-- Approved applications: `Y` mapped to 1
-- Rejected applications: `N` mapped to 0
-- `Loan_ID` is excluded from model training.
+- Prepare and analyze the loan application dataset.
+- Handle missing values and incorrect data.
+- Convert categorical information into numerical values.
+- Develop a Logistic Regression model.
+- Evaluate the model's performance.
+- Save and load the model using Joblib.
+- Create a web application using Flask.
+- Display loan approval predictions based on applicant details.
+
+## Dataset
+
+The project uses a loan application dataset containing **614 records**.
 
 Dataset location:
 
 `data/raw/loan_data.csv`
 
-## 3. Technologies Used
+**Dataset Source:**
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Matplotlib and Seaborn
-- Flask
-- HTML and CSS
-- Joblib
+https://raw.githubusercontent.com/prasertcbs/basic-dataset/master/Loan-Approval-Prediction.csv
 
-## 4. Machine Learning Workflow
+### Download Dataset
 
-1. Load the loan dataset.
-2. Separate input features and target variable.
-3. Split data into training and testing sets using an 80:20 ratio.
-4. Use stratified sampling with `random_state=42`.
-5. Handle missing numerical values using median imputation.
-6. Handle missing categorical values using most-frequent imputation.
-7. Apply One-Hot Encoding to categorical features.
-8. Apply Standard Scaling to numerical features.
-9. Train the Logistic Regression model.
-10. Evaluate model performance using classification metrics and ROC-AUC.
-11. Save the trained model and preprocessing pipeline.
-12. Use Flask to generate predictions through a web interface.
+Run the following commands in PowerShell:
 
-Preprocessing is fitted only on training data to prevent data leakage.
+```powershell
+New-Item -ItemType Directory -Force -Path "data\raw"
 
-## 5. Model Evaluation Results
+Invoke-WebRequest `
+  -Uri "https://raw.githubusercontent.com/prasertcbs/basic-dataset/master/Loan-Approval-Prediction.csv" `
+  -OutFile "data\raw\loan_data.csv"
+```
 
-The model was evaluated on 123 unseen test samples.
+To check whether the dataset exists:
 
-| Metric | Result |
+```powershell
+Test-Path "data\raw\loan_data.csv"
+```
+
+Note: The dataset is not included in the Git repository. Download it separately using the instructions above.
+
+## Input Features
+
+The system uses the following applicant information:
+
+| Feature | Description |
+|---|---|
+| Gender | Applicant's gender |
+| Married | Marital status |
+| Dependents | Number of dependents |
+| Education | Education qualification |
+| Self_Employed | Employment status |
+| ApplicantIncome | Applicant's income |
+| CoapplicantIncome | Co-applicant's income |
+| LoanAmount | Requested loan amount |
+| Loan_Amount_Term | Loan repayment period |
+| Credit_History | Credit history |
+| Property_Area | Property location |
+
+**Target Variable:** `Loan_Status`
+
+- Y – Approved
+- N – Rejected
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data handling and processing |
+| NumPy | Numerical operations |
+| Scikit-learn | Data preprocessing and model development |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Joblib | Saving and loading model files |
+| Flask | Web application development |
+| HTML | Web page structure |
+| CSS | Web page styling |
+
+## Project Workflow
+
+1. **Problem Definition:** Identify the loan approval prediction problem.
+2. **Data Collection:** Load the loan application dataset.
+3. **Data Preparation:** Handle missing values and prepare the dataset.
+4. **Data Preprocessing:** Apply One-Hot Encoding and Standard Scaling.
+5. **Data Splitting:** Divide the dataset into training and testing sets.
+6. **Model Development:** Train a Logistic Regression model.
+7. **Model Evaluation:** Evaluate the results using accuracy, precision, recall, F1-score and ROC-AUC.
+8. **Model Saving:** Save the model and preprocessing object using Joblib.
+9. **Web Application:** Integrate the saved files into a Flask application.
+10. **Prediction:** Display the predicted loan status and estimated approval probability.
+
+## Model Performance
+
+The model was evaluated using 123 test records.
+
+| Evaluation Metric | Result |
 |---|---:|
 | Accuracy | 86.18% |
 | Precision | 84.00% |
 | Recall | 98.82% |
-| F1 Score | 90.81% |
+| F1-Score | 90.81% |
 | Specificity | 57.89% |
 | ROC-AUC | 85.23% |
 
 ### Confusion Matrix
 
-| | Predicted Rejected | Predicted Approved |
+```text
+[[22 16]
+ [ 1 84]]
+```
+
+| Actual / Predicted | Rejected | Approved |
 |---|---:|---:|
-| Actual Rejected | 22 | 16 |
-| Actual Approved | 1 | 84 |
+| Rejected | 22 | 16 |
+| Approved | 1 | 84 |
 
-- True Positive (TP): 84
-- True Negative (TN): 22
-- False Positive (FP): 16
-- False Negative (FN): 1
+### Model Evaluation
 
-## 6. Threshold Comparison
+- **Accuracy:** Measures the overall percentage of correct predictions.
+- **Precision:** Measures how many predicted approvals were actually approved.
+- **Recall:** Measures how many actual approvals were correctly identified.
+- **F1-Score:** Represents the balance between precision and recall.
+- **Specificity:** Measures how many actual rejections were correctly identified.
+- **ROC-AUC:** Measures the ability to distinguish between approved and rejected applications.
 
-The model was evaluated at three classification thresholds.
+## Saved Model Files
 
-| Threshold | Accuracy | Precision | Recall | F1 Score |
-|---|---:|---:|---:|---:|
-| 0.3 | 86.18% | 84.00% | 98.82% | 90.81% |
-| 0.5 | 86.18% | 84.00% | 98.82% | 90.81% |
-| 0.7 | 81.30% | 86.90% | 85.88% | 86.39% |
-
-The Flask application uses a decision threshold of **0.5**.
-
-Thresholds 0.3 and 0.5 produced identical predictions on the test set. The threshold comparison is exploratory and requires independent validation before deployment.
-
-## 7. Project Structure
+The trained model and preprocessing object are saved using Joblib.
 
 ```text
-Loan-Approval-Prediction/
+model.joblib
+preprocessor.joblib
+```
+
+- `model.joblib` – Stores the trained Logistic Regression model.
+- `preprocessor.joblib` – Stores the preprocessing object.
+
+## Web Application
+
+The project uses Flask to provide an interactive web interface.
+
+Users can enter applicant details through a web form and receive a predicted loan approval result.
+
+**Application Features:**
+- Applicant information input form.
+- Income and loan amount details.
+- Credit history information.
+- Loan approval prediction.
+- Estimated approval probability.
+- Simple and user-friendly interface.
+
+### Run the Application
+
+Execute the following command:
+
+```powershell
+python -m flask --app app run --debug
+```
+
+Open the following URL in your browser:
+
+http://127.0.0.1:5000
+
+Press `Ctrl + C` in the terminal to stop the application.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python
+- Git
+- Internet connection
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/NamraTalakhe/Loan-Approval-Prediction-AD3370.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd Loan-Approval-Prediction-AD3370
+```
+
+### 3. Create a Virtual Environment
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Required Libraries
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Download the Dataset
+
+Follow the dataset download instructions provided above.
+
+### 6. Verify the Project
+
+```bash
+python verify_all.py
+```
+
+### 7. Run the Web Application
+
+```bash
+python -m flask --app app run --debug
+```
+
+Visit http://127.0.0.1:5000 to access the application.
+
+## Project Folder Structure
+
+```text
+Loan-Approval-Prediction-AD3370/
 │
+├── .github/
 ├── app/
-│   ├── __init__.py
-│   ├── routes.py
-│   ├── templates/
-│   │   └── index.html
-│   └── static/
-│       └── css/
-│           └── styles.css
-│
-├── data/
-│   └── raw/
-│       └── loan_data.csv
-│
+├── notebooks/
 ├── outputs/
-│   ├── plots/
-│   ├── predictions/
-│   ├── test_data/
-│   ├── baseline_comparison.csv
-│   ├── coefficient_table.csv
-│   ├── confusion_matrix.csv
-│   ├── decision_log.md
-│   ├── evaluation_results.txt
-│   └── threshold_comparison.csv
-│
 ├── src/
-│   ├── download_data.py
-│   ├── data_preprocessing.py
-│   ├── model.py
-│   ├── evaluation.py
-│   └── utils.py
-│
 ├── model.joblib
 ├── preprocessor.joblib
 ├── requirements.txt
@@ -142,107 +258,77 @@ Loan-Approval-Prediction/
 └── README.md
 ```
 
-## 8. Setup and Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/NamraTalakhe/Loan-Approval-Prediction.git
-cd Loan-Approval-Prediction
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv env
-```
-
-Activate it on Windows PowerShell:
-
-```powershell
-.\env\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Ensure that the dataset is available at:
+The dataset folder is created separately during setup:
 
 ```text
-data/raw/loan_data.csv
+data/
+└── raw/
+    └── loan_data.csv
 ```
 
-## 9. Running the Project
+## Future Enhancements
 
-### Train the Model
+- Improve prediction performance.
+- Add user registration and login.
+- Store applicant information in a database.
+- Generate downloadable prediction reports.
+- Improve the web application interface.
+- Deploy the application online.
 
-```bash
-python -m src.model
-```
+## Author
 
-### Run Model Evaluation
+**Namrata Lakhe**
 
-```bash
-python -m src.evaluation
-```
+B.Tech – Artificial Intelligence and Data Science
 
-### Run Complete Project Verification
+## Disclaimer
 
-```bash
-python verify_all.py
-```
+This project is developed for educational purposes only. The predictions are based on the available dataset and should not be considered actual financial or banking decisions.
+## Limitations and Future Scope
 
-### Launch the Flask Web Application
+### Current limitations
 
-```bash
-python -c "from app import app; app.run(debug=True)"
-```
+-   The dataset contains 614 records, which is relatively small.
+-   The target classes are imbalanced.
+-   The model may reflect patterns or biases present in the historical
+    dataset.
+-   Logistic Regression may not capture complex non-linear
+    relationships.
+-   The reported specificity indicates that some rejected applications
+    are incorrectly classified as approved.
+-   The Flask application is a local academic demonstration, not a
+    production lending service.
+-   Model predictions are estimates and must not be treated as actual
+    financial decisions.
 
-Open the application in your browser:
+### Future enhancements
 
-http://127.0.0.1:5000
+-   Compare Logistic Regression with Decision Tree, Random Forest, and
+    Support Vector Machine models.
+-   Use cross-validation and systematic hyperparameter tuning.
+-   Evaluate class imbalance and threshold selection using validation
+    data.
+-   Add more robust input validation and automated tests.
+-   Improve the interface with model-performance visualisations.
+-   Add privacy-conscious prediction history if required.
+-   Deploy the application in a controlled environment after security,
+    fairness, and reliability reviews.
 
-Enter applicant information and click the Predict button to view the predicted loan status and approval probability.
 
-## 10. Generated Outputs
+## References
 
-The project generates:
+-   Dataset source:
+    https://raw.githubusercontent.com/prasertcbs/basic-dataset/master/Loan-Approval-Prediction.csv
+-   Scikit-learn documentation: https://scikit-learn.org/
+-   Flask documentation: https://flask.palletsprojects.com/
+-   Pandas documentation: https://pandas.pydata.org/
+-   NumPy documentation: https://numpy.org/
+-   Joblib documentation: https://joblib.readthedocs.io/
 
-- Confusion matrix
-- ROC curve
-- Sigmoid function plot
-- Class distribution plot
-- Decision behaviour plot
-- Probability distribution plot
-- Coefficient importance plot
-- Threshold comparison CSV
-- Baseline comparison CSV
-- Classification evaluation report
-- Example prediction CSV
-- Prediction results CSV
-- Decision log
+------------------------------------------------------------------------
 
-## 11. Limitations
+**Academic Project:** Machine Learning -- Unit VI: End-to-End Machine
+Learning Project\
+**Repository:**
+https://github.com/NamraTalakhe/Loan-Approval-Prediction-AD3370
 
-- The dataset contains only 614 records.
-- The dataset has an imbalanced target distribution.
-- The model may reflect historical lending biases.
-- Logistic Regression uses a linear decision boundary in the transformed feature space.
-- Test-set threshold comparisons are exploratory.
-- Predictions should not be treated as actual financial approval decisions.
-
-## 12. Conclusion
-
-The project successfully implements a Logistic Regression-based Loan Approval Prediction System.
-
-The model achieved **86.18% accuracy** and an **ROC-AUC score of 0.8523** on the test dataset. The Flask application provides an interface to enter applicant details and view the predicted loan status with its approval probability.
-
-## 13. References
-
-- Kaggle Loan Prediction Dataset
-- Scikit-learn Documentation: https://scikit-learn.org/
-- Flask Documentation: https://flask.palletsprojects.com/
-- Pandas Documentation: https://pandas.pydata.org/

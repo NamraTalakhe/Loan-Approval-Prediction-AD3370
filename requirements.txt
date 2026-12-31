@@ -6,3 +6,5 @@ scikit-learn
 flask
 joblib
 requests
+gunicorn
+

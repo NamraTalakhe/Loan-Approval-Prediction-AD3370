@@ -1,21 +1,29 @@
 
-from flask import render_template, request, flash, redirect, url_for
+import math
+
+from flask import flash, jsonify, redirect, render_template, request, url_for
 import pandas as pd
 
 from . import app
 from src.utils import load_model_and_pipeline
-from src.data_preprocessing import RAW_DATA_PATH
 
 
 # Load model and preprocessing pipeline
 model, preprocessor = load_model_and_pipeline()
 
-# Read original feature columns
-_raw_df = pd.read_csv(RAW_DATA_PATH, nrows=0)
-
+# Explicit feature list matching the trained preprocessor and dataset schema
 FEATURE_COLUMNS = [
-    col for col in _raw_df.columns
-    if col not in ['Loan_ID', 'Loan_Status']
+    'Gender',
+    'Married',
+    'Dependents',
+    'Education',
+    'Self_Employed',
+    'ApplicantIncome',
+    'CoapplicantIncome',
+    'LoanAmount',
+    'Loan_Amount_Term',
+    'Credit_History',
+    'Property_Area',
 ]
 
 NUMERIC_COLUMNS = [
@@ -23,7 +31,7 @@ NUMERIC_COLUMNS = [
     'CoapplicantIncome',
     'LoanAmount',
     'Loan_Amount_Term',
-    'Credit_History'
+    'Credit_History',
 ]
 
 # Decision threshold
@@ -33,6 +41,11 @@ THRESHOLD = 0.5
 @app.route('/')
 def index():
     return render_template('index.html')
+
+
+@app.route('/health')
+def health():
+    return jsonify({'status': 'ok'}), 200
 
 
 @app.route('/predict', methods=['POST'])
@@ -54,9 +67,9 @@ def predict():
             try:
                 value = float(value)
 
-                if value < 0:
+                if not math.isfinite(value) or value < 0:
                     errors.append(
-                        f'{col} cannot be negative'
+                        f'{col} must be a valid non-negative number'
                     )
                     continue
 
@@ -119,7 +132,7 @@ def predict():
 
         flash(message, category)
 
-    except Exception as error:
+    except Exception:
 
         app.logger.exception(
             'Prediction failed'
